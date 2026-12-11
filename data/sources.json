@@ -1,0 +1,122 @@
+[
+  {
+    "name": "BLS Occupational Outlook Handbook",
+    "url": "https://www.bls.gov/ooh/",
+    "cat": "Labor / Gov",
+    "why": "Primary source for occupational growth projections and job descriptions — drives demand signal scoring."
+  },
+  {
+    "name": "O*NET OnLine",
+    "url": "https://www.onetonline.org/",
+    "cat": "Labor / Gov",
+    "why": "Detailed skill and task profiles for 1,000+ occupations; cross-references directly to credential skill tags."
+  },
+  {
+    "name": "Department of Labor WIOA Training Finder",
+    "url": "https://www.careeronestop.org/LocalHelp/EmploymentAndTraining/find-workforce-development.aspx",
+    "cat": "Workforce Board",
+    "why": "Lists federally approved training providers eligible for WIOA funding — high-signal workforce credentials."
+  },
+  {
+    "name": "CompTIA Certifications",
+    "url": "https://www.comptia.org/certifications",
+    "cat": "Certification Body",
+    "why": "Vendor-neutral IT and cybersecurity certifications; consistently high employer demand across regions."
+  },
+  {
+    "name": "AWS Training & Certification",
+    "url": "https://aws.amazon.com/certification/",
+    "cat": "Certification Body",
+    "why": "Cloud certifications with the highest job-posting frequency of any vendor cert family."
+  },
+  {
+    "name": "Microsoft Learn Certifications",
+    "url": "https://learn.microsoft.com/en-us/credentials/browse/",
+    "cat": "Certification Body",
+    "why": "Full catalog of Azure, Security, Data, and AI certifications with structured exam paths."
+  },
+  {
+    "name": "Google Cloud Certifications",
+    "url": "https://cloud.google.com/learn/certification",
+    "cat": "Certification Body",
+    "why": "Covers AI/ML engineering, data engineering, and cloud architecture at associate and professional levels."
+  },
+  {
+    "name": "Coursera Professional Certificates",
+    "url": "https://www.coursera.org/professional-certificates",
+    "cat": "Training Platform",
+    "why": "Aggregates employer-designed certificates from Google, IBM, Meta, and others; ACE college-credit eligible."
+  },
+  {
+    "name": "edX Professional Programs",
+    "url": "https://www.edx.org/professional-certificate",
+    "cat": "Training Platform",
+    "why": "University-backed professional certificates; strong in AI, data science, and cybersecurity verticals."
+  },
+  {
+    "name": "LinkedIn Learning Certificates",
+    "url": "https://www.linkedin.com/learning/topics/certificates",
+    "cat": "Training Platform",
+    "why": "Directly linked to LinkedIn job market data; useful for tracking employer-endorsed learning paths."
+  },
+  {
+    "name": "CISA — Cybersecurity Workforce Training",
+    "url": "https://www.cisa.gov/cybersecurity-training-exercises",
+    "cat": "Labor / Gov",
+    "why": "Federal cybersecurity training catalog aligned to NICE Workforce Framework; free government-backed content."
+  },
+  {
+    "name": "National Skills Coalition",
+    "url": "https://nationalskillscoalition.org/",
+    "cat": "Workforce Board",
+    "why": "Policy research on industry-recognized credentials and stackable credentials; useful for signal validation."
+  },
+  {
+    "name": "NVIDIA Deep Learning Institute",
+    "url": "https://www.nvidia.com/en-us/training/",
+    "cat": "Training Platform",
+    "why": "Hands-on AI/ML workshops with verifiable digital badges; high demand in ML Engineer and AI Researcher roles."
+  },
+  {
+    "name": "Salesforce Trailhead Credentials",
+    "url": "https://trailhead.salesforce.com/credentials",
+    "cat": "Certification Body",
+    "why": "Covers CRM, AI, and data analytics; Salesforce-admin and developer credentials appear frequently in job listings."
+  },
+  {
+    "name": "ISC2 Certifications",
+    "url": "https://www.isc2.org/certifications",
+    "cat": "Certification Body",
+    "why": "Gold standard for cybersecurity professionals; CISSP and CC are among the most-cited credentials in security postings."
+  },
+  {
+    "name": "PMI Certifications",
+    "url": "https://www.pmi.org/certifications",
+    "cat": "Certification Body",
+    "why": "PMP and Agile credentials remain top requirements for tech project management and hybrid roles."
+  },
+  {
+    "name": "SHRM Learning & Certification",
+    "url": "https://www.shrm.org/credentials",
+    "cat": "Certification Body",
+    "why": "HR certifications relevant to workforce development and talent acquisition roles tied to emerging tech hiring."
+  },
+  {
+    "name": "ACT WorkKeys",
+    "url": "https://www.act.org/content/act/en/products-and-services/workkeys-for-job-seekers.html",
+    "cat": "Industry Assoc.",
+    "why": "National Career Readiness Certificate used by manufacturers and logistics employers; tied to automation roles."
+  },
+  {
+    "name": "FANUC CNC / Robotics Education",
+    "url": "https://www.fanucamerica.com/education",
+    "cat": "Industry Assoc.",
+    "why": "Industry-recognized credentials for CNC machining and robotics; tracked by manufacturing workforce boards."
+  },
+  {
+    "name": "Credential Engine Registry",
+    "url": "https://credentialengine.org/credentials/",
+    "cat": "Other",
+    "why": "Open registry of 1M+ credentials with machine-readable metadata — excellent bulk source for discovery."
+  }
+]

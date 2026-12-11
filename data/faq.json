@@ -1,0 +1,58 @@
+[
+  {
+    "q": "What is this dashboard?",
+    "a": "This is the Credential Intelligence Dashboard — a searchable, filterable index of emerging-tech workforce credentials (certifications, microcredentials, digital badges, and industry credentials). It's powered by an automated agent that crawls provider websites, extracts structured data, and scores each credential's demand signal against labor market indicators."
+  },
+  {
+    "q": "What does the 'Pull Data NOW' button do?",
+    "a": "It manually triggers the full data pipeline: the agent crawls all seed sources, checks whether any pages have changed (via content hashing), extracts new or updated records, classifies and tags them, and upserts results into the database. Use this whenever you want fresh data outside the normal schedule. The scheduler is currently paused, so this is the primary way to update the index."
+  },
+  {
+    "q": "Why is the scheduler paused?",
+    "a": "The automatic weekly crawl has been intentionally paused. All data refreshes are now triggered manually using 'Pull Data NOW'. This gives you full control over when the pipeline runs — useful while you're configuring the database, adjusting seed sources, or reviewing agent behavior before re-enabling automation."
+  },
+  {
+    "q": "What do the demand signals (High / Medium / Low) mean?",
+    "a": "The signal field rates how strongly aligned a credential is with current workforce demand. High = the related occupations appear frequently in job postings and have strong BLS growth projections. Medium = moderate posting volume or moderate projected growth. Low = limited posting activity or flat/declining occupational outlook. Signals are derived from external data (BLS projections, Lightcast/O*NET job-posting frequency) — they are not guesses."
+  },
+  {
+    "q": "How is the demand signal calculated?",
+    "a": "The agent cross-references each credential's related occupations (occ[] field) against three sources: (1) BLS Occupational Outlook projections for 10-year growth rate, (2) job-posting frequency for those occupations from Lightcast or O*NET data, and (3) industry growth tags. A credential whose occupations score high on all three is marked 'high'. The signal is recomputed each time a record is updated."
+  },
+  {
+    "q": "What are the credential types?",
+    "a": "Certification — a formal, typically exam-based credential from a recognized body (e.g. AWS, CompTIA, ISC2). Microcredential — a short, focused credential proving a narrow skill, often stackable. Digital Badge — a verifiable digital credential (usually via Credly or similar) tied to a specific competency. Certificate — a program-completion credential from a course or training provider. Industry Credential — an employer- or industry-association-issued credential tied to specific equipment or platforms (e.g. FANUC, Siemens)."
+  },
+  {
+    "q": "What does the 'Updated' date on a card mean?",
+    "a": "It's the ISO date the agent last detected a change on the credential's source page and re-extracted its data. It is not the date the credential was created. A recent updated date means the provider recently changed something (cost, requirements, format, etc.) and the record reflects those changes."
+  },
+  {
+    "q": "What do the filters do?",
+    "a": "Filters narrow the visible cards in real time. Industry — the tech domain the credential serves (AI, Cybersecurity, Robotics, etc.). Credential Type — the category of credential. Delivery Format — how the credential is earned (online exam, in-person, self-paced, etc.). Demand Signal — filter to only High, Medium, or Low demand credentials. Region — US-only vs. Global. Max Cost — slider that hides credentials above your chosen price. All filters stack: a card must pass every active filter to appear."
+  },
+  {
+    "q": "What does the Search bar search?",
+    "a": "It performs a live full-text search across credential name, organization, description, skill tags, related occupations, and industry. You do not need to match exactly — partial words work. It combines with all active sidebar filters, so you can, for example, search 'Python' while filtering to High demand only."
+  },
+  {
+    "q": "What does the Sort dropdown do?",
+    "a": "Recently updated — newest changed records first. Demand signal — High before Medium before Low, ties broken by recency. Cost low→high / high→low — sort by exam or program cost. Name A→Z — alphabetical."
+  },
+  {
+    "q": "What does 'Free' mean on a card?",
+    "a": "The credential's listed cost is $0. Some free credentials require paid membership to maintain (e.g. ISC2 CC has a free exam but an annual maintenance fee). Always check the provider's current page via 'View credential ↗' before assuming zero ongoing cost."
+  },
+  {
+    "q": "What is the 'View credential ↗' link?",
+    "a": "A direct link to the credential's official page on the provider's website, opened in a new tab. This is the canonical source for current pricing, requirements, exam registration, and renewal terms. The dashboard data is a snapshot; the provider page is always authoritative."
+  },
+  {
+    "q": "Where is the data stored?",
+    "a": "In a Supabase PostgreSQL database (free tier). Each record maps to the schema shown in the System Design doc. The dashboard's embedded data array is replaced by a weekly export from that database. Versioning is maintained both in Supabase (credential_history table) and as a GitHub repository storing each weekly JSON export as a dated commit."
+  },
+  {
+    "q": "How do I re-enable the automatic weekly schedule?",
+    "a": "In the System Design, change Stage 5 back to 'weekly schedule'. In your deployment, update the scheduler configuration (e.g. cron expression 0 6 * * 1 for Monday 6am) and set Pipeline status to Active. The 'Crawl cadence' label in the dashboard header will reflect this once the config is updated."
+  }
+]
