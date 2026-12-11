@@ -45,13 +45,13 @@ A searchable, filterable list of certifications, microcredentials, digital badge
 
 ## Contributing
 
-Once the rebuild reaches Phase 6, there will be three ways to add or fix a credential. `CONTRIBUTING.md` will explain each one.
+Once the rebuild is done, there will be three ways to add or fix a credential. `CONTRIBUTING.md` will explain each one.
 
-1. Fill out the **Suggest a credential** issue form. No code involved.
-2. Edit `data/credentials.json` in GitHub's web editor and open a pull request. Automatic checks catch mistakes.
-3. Clone the repo, for code changes.
+1. **Maricopa employees:** select **Suggest a credential** on the dashboard and fill out a short form, signing in with your Maricopa Google account. No GitHub account needed (ADR-102).
+2. **GitHub users:** edit `data/credentials.json` in GitHub's web editor and open a pull request. Automatic checks catch mistakes.
+3. **Developers:** clone the repo for code changes.
 
-Every change is reviewed before it goes live. Automated checks and AI-assisted checks handle the routine parts, and ARC reviewers approve new credentials and judgment calls (see the review workflow in `docs/TAD.md`).
+Every change is reviewed before it goes live. Automated checks and AI-assisted checks handle the routine parts, and maintainers approve new credentials and judgment calls (see the review workflow in `docs/TAD.md`). Gordon maintains it to start, and ARC domain members will join as it grows.
 
 ## Hosting and embedding
 

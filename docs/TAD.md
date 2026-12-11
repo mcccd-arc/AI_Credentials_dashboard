@@ -1,17 +1,17 @@
 # TAD: AI Credentials Dashboard
 
-> Technical architecture document, started from `profiles/embed/TAD.md` and changed per ADR-100. Status: **Draft**, 2026-12-08.
+> Technical architecture document, started from `profiles/embed/TAD.md` and changed per ADR-100 to ADR-104. Status: **Draft**, updated 2026-12-11.
 
 ## Users and purpose
 
-A public, searchable list of credentials for AI and emerging-tech jobs, with Maricopa Community Colleges programs first. Visitors are students, employees, and community members, mostly reaching it through an iframe on ai.maricopa.edu. Contributors add and update credentials through GitHub, and reviewers approve changes (`docs/SPEC.md`).
+A public, searchable list of credentials for AI and emerging-tech jobs, with Maricopa Community Colleges programs first. Visitors are students, employees, and community members, mostly reaching it through an iframe on ai.maricopa.edu. Maricopa employees suggest credentials through a signed-in form, and maintainers review every change in GitHub (`docs/SPEC.md`).
 
 ## Platform and hosting
 
 Profile: **embed**, with the departures in ADR-100.
 
 - **Format:** static HTML, CSS, ES-module JavaScript, and JSON. No framework, dependencies, or build step.
-- **Hosted at:** GitHub Pages from `main`, root folder. Expected URL: `https://mcccd-arc.github.io/AI_Credentials_dashboard/` (changes if the repo is renamed, SPEC Open question 5).
+- **Hosted at:** GitHub Pages from `main`, root folder. URL: `https://mcccd-arc.github.io/AI_Credentials_dashboard/`. The repo name is kept so this URL stays stable.
 - **Area:** `arc` · **Repository:** `mcccd-arc/AI_Credentials_dashboard`
 - **Embedded on:** an ai.maricopa.edu (Drupal) page, by iframe in `?embed=1` mode. A full-page link sits under the iframe.
 - **Who approved this location:** pending. Gordon is testing whether a Pages iframe works on the Drupal site.
@@ -33,20 +33,27 @@ assets/
   js/filters.js                 Pure functions: match, search, sort (Maricopa first)
   js/render.js                  Cards, filters, stats, FAQ, sources (DOM APIs only)
   js/util.js                    safeUrl, date formatting, debounce
+  logos/<college-key>.png       Official college Identifier marks, web-sized (ADR-104)
 data/
   credentials.json              Credential records
-  vocab.json                    Allowed values: type, industry, format, region
+  colleges.json                 The ten colleges: key, full name, accent color, logo, tuition URL
+  vocab.json                    Allowed values: type, industry, format, region, audience
   faq.json                      FAQ entries
   sources.json                  "Where to find more credentials"
 schema/
-  credential.schema.json        JSON Schema 2020-12; enums come from vocab.json
+  credential.schema.json        JSON Schema 2020-12; enums come from vocab.json and colleges.json
+  colleges.schema.json
   faq.schema.json
   sources.schema.json
 scripts/
-  validate.mjs                  Run by CI: schema check, unique ids, vocab check
+  validate.mjs                  Run by CI: schema check, unique ids, vocab and college keys
+intake/                         Apps Script for the submission form (ADR-102); no IDs or secrets
+  Code.js                       onFormSubmit -> GitHub issue; status updates
+  appsscript.json
+  README.md                     Setup: form questions, trigger, token, Script Properties
 .github/
   workflows/validate.yml        On PRs: validate data, link check, accessibility scan
-  ISSUE_TEMPLATE/               Suggest a credential (form), problem report, task
+  ISSUE_TEMPLATE/               Problem report, task (submissions arrive from intake/)
   pull_request_template.md
   CODEOWNERS
 CONTRIBUTING.md
@@ -58,12 +65,13 @@ CONTRIBUTING.md
 |---|---|---|
 | `index.html` | Landmarks, headings, labeled controls, status region, EEO footer | BR-7, BR-15, accessibility criteria |
 | `main.js` | Load the JSON files, handle load errors, set embed mode, start rendering | BR-14, BR-16, CT-2 |
-| `filters.js` | Search, filter groups, cost limit, sort orders (default: Maricopa first, then most recently checked) | BR-2, BR-4, BR-5, BR-6, BR-9 |
-| `render.js` | Cards, Maricopa label, tuition note, demand badges with icon and text, empty state, counts, FAQ (`<details>`), sources | BR-1, BR-3, BR-8, BR-10–13, SF-2, SF-3 |
+| `filters.js` | Search, filter groups (college, audience, and the rest), cost limit, sort orders (default: Maricopa first, then most recently checked) | BR-2, BR-4, BR-5, BR-6, BR-9 |
+| `render.js` | Cards, college names, accents, and logos, tuition link, demand badges with icon and text, empty state, counts, FAQ (`<details>`), sources, Suggest link | BR-1, BR-3, BR-8, BR-10–13, BR-17–19, SF-2, SF-3 |
 | `styles.css` | Brand tokens on a white background, focus ring, reduced motion, 320 px reflow, embed rules | BR-14, ADR-001, ADR-006 |
 | `data/*.json` + `schema/` | Content, separate from code, with allowed values | CT-1 |
 | `validate.yml` + `scripts/validate.mjs` | Block bad data; report dead links; accessibility scan | CT-3, CT-4, CT-5 |
-| Issue form + `CONTRIBUTING.md` | No-code and low-code ways to contribute | CT-6, CT-7 |
+| Intake: Google Form + sheet + `intake/` Apps Script | Employee submissions become GitHub issues with no personal data | IN-1 to IN-8 |
+| `CONTRIBUTING.md` | How submissions are reviewed; how to edit data directly | CT-7 |
 | Scheduled workflow (later) | Open an issue listing stale records and dead links | CT-8 |
 
 ## Data
@@ -78,15 +86,17 @@ Nothing (SF-1). No cookies, browser storage, analytics, or outside requests.
 |---|---|---|---|
 | `id` | string | yes | Unique kebab-case slug. Never changes. |
 | `name` | string | yes | Official name |
-| `org` | string | yes | Issuing organization. For Maricopa programs, the college's full name. |
-| `maricopa` | boolean | no (default `false`) | `true` for programs offered or supported by a Maricopa college. Drives BR-2 and BR-3. |
+| `org` | string | yes | Who issues the credential, as shown on the card (e.g. "Google", "Rio Salado College", "Maricopa Community Colleges") |
+| `colleges` | string[] | no | Keys from `colleges.json` (e.g. `rio-salado`) for every Maricopa college that offers it. Non-empty means it's a Maricopa program (BR-2, BR-3, BR-18, BR-19). |
+| `audience` | enum[] | yes | From `vocab.json`: Students, Employees, Community |
 | `type` | enum | yes | From `vocab.json`: Certification, Certificate, Microcredential, Digital Badge, Industry Credential (plus any Maricopa program types added, such as Certificate of Completion) |
 | `industry` | enum | yes | From `vocab.json` |
 | `skills` | string[] | yes | 3 to 6 short tags |
 | `desc` | string | yes | One or two plain-language sentences |
-| `cost` | integer | yes | US dollars; `0` = free |
+| `costType` | enum | yes | `fixed` or `tuition`. `tuition` shows "Tuition varies by residency" and links to the college's tuition page (BR-13). |
+| `cost` | integer | when `fixed` | US dollars; `0` = free. Leave out for `tuition`. |
+| `credits` | number | no | Credit hours for credit programs, so visitors can estimate cost |
 | `costNote` | string | no | Renewal fees, memberships, or what the cost covers |
-| `costIsTuition` | boolean | no | `true` adds "\*Maricopa County Residents" (BR-13) |
 | `duration` | string | yes | e.g. "~3 months prep", "2 semesters" |
 | `format` | enum | yes | From `vocab.json` (normalizes the prototype's 9 variants) |
 | `region` | enum | yes | Global, United States, Arizona |
@@ -96,13 +106,28 @@ Nothing (SF-1). No cookies, browser storage, analytics, or outside requests.
 | `signal` | enum | yes | `high`, `medium`, `low`, by the rubric in the FAQ (SPEC Open question 6) |
 | `lastVerified` | date | yes | `YYYY-MM-DD` when a person last checked the provider page |
 
-Renamed from the prototype: `occ` → `occupations`, `lang` → `languages`, `updated` → `lastVerified`. Possible additions, pending SPEC Open questions 3 and 4: `audience` and `colleges`.
+Renamed from the prototype: `occ` → `occupations`, `lang` → `languages`, `updated` → `lastVerified`. Added: `colleges`, `audience`, `costType`, `credits`, `costNote`.
+
+**Why `colleges` and not just `org`:** `org` is display text for the issuer, and it holds only one name. `colleges` is a list of fixed keys, which gives:
+
+- programs offered at several colleges (one record, every college credited and filterable)
+- reliable lookups for accent color, logo, and tuition link, instead of matching spelled-out names
+- a college credited even when the issuer is someone else (a Google certificate taught through a college)
+- a clean "College" filter
+- the Maricopa flag derived from it (non-empty `colleges`), so there's no separate field to keep in step
+
+Tuition-based records ignore the max-cost filter and stay visible. The filter's hint says so.
 
 ### Other files
 
 - `faq.json`: `[{ "id", "question", "answer" }]`. Answers are plain text; paragraphs are separated by blank lines.
 - `sources.json`: `[{ "name", "url", "category", "why" }]`. `category` comes from `vocab.json`.
-- `vocab.json`: `{ "type": [], "industry": [], "format": [], "region": [], "sourceCategory": [] }`. Filter labels are generated from these lists in this order.
+- `vocab.json`: `{ "type": [], "industry": [], "format": [], "region": [], "audience": [], "sourceCategory": [] }`. Filter labels are generated from these lists in this order.
+- `colleges.json`: `[{ "key", "name", "accent", "logo", "tuitionUrl" }]` for the ten colleges. `accent` is checked for contrast before use (ADR-104).
+
+### Intake sheet (internal, ARC shared drive)
+
+Form response columns match the credential fields, plus: timestamp, submitter email (verified by Google), submission ID, GitHub issue URL, and status (new, in review, approved, declined, merged). It's kept while the credential is listed, plus one year. It never leaves the shared drive (ADR-004, ADR-102).
 
 ### Backup and export
 
@@ -110,27 +135,29 @@ Git history is the backup and the change log. The JSON files are the export.
 
 ## Data review workflow (draft, SPEC Open question 2)
 
-Three tiers, cheapest first. AI handles the routine checks, and people make the judgment calls.
+Three tiers, cheapest first. AI handles the routine checks, and people make the judgment calls. **Start small and adjust:** Gordon is the only maintainer at first. Once the routine settles, ARC domain members join as a GitHub team (named in `CODEOWNERS`), and the tiers stay the same.
 
 | Tier | Who | What | When |
 |---|---|---|---|
 | 1. Automated | GitHub Actions | Schema, unique ids, vocab values, `https://` URLs, dead-link report, records with `lastVerified` older than 6 months | Every PR; monthly schedule |
 | 2. AI-assisted | An AI assistant following `AGENTS.md` | Opens the provider page and checks name, cost, duration, format, and URL against the record. Posts a pass/mismatch table on the PR. Never merges. | Every data PR; monthly stale-record sweep |
-| 3. Human | ARC reviewers (`CODEOWNERS`) | Required for: new credentials, `signal` changes, the `maricopa` flag, anything Tier 2 marks as a mismatch or unsure. Routine `lastVerified` bumps that pass Tier 2 need only a quick approval. | Before merge |
+| 3. Human | Maintainers (`CODEOWNERS`) | Required for: new credentials and submissions, `signal` changes, `colleges` changes, anything Tier 2 marks as a mismatch or unsure. Routine `lastVerified` bumps that pass Tier 2 need only a quick approval. | Before merge |
 
 ## Brand and layout
 
 - Maricopa district brand (`skills/brand-maricopa.md`): `--brand-*` tokens, system font stack, **white background**, and minimal chrome so the page blends into an ai.maricopa.edu page.
 - Brand blue for headings and primary buttons, brand black for body text, teal only at 14 px or larger, companion colors as fills only (at most two companions). Status fills carry brand-black text.
 - Demand badges: high, medium, and low each pair a fill with a distinct icon and the word.
-- No logo inside embed mode (the host page carries it). The standalone page uses the official MCCCD logo file with alt text, if used at all.
+- College accents and Identifier logos on one-college cards; names only on multi-college cards (ADR-104, proposed). No watermarks.
+- The standalone header carries the official MCCCD logo with alt text. In embed mode the host page carries it.
+- Native controls styled with CSS, never rebuilt (ADR-103).
 - Remove the prototype's Fraunces and Space Mono Google Fonts, the dotted paper background, and the editorial styling.
 
 ## Constraints
 
 - Accessibility: ADR-001 (WCAG 2.2 AA). Key criteria are in the SPEC.
-- Static site: ADR-100. Simulated features removed: ADR-101.
-- Brand: ADR-006, `skills/brand-maricopa.md`, including its content rules (full college names on first reference, EEO statement, tuition note, no superlatives, no emoji).
+- Static site: ADR-100. Simulated features removed: ADR-101. Submission intake: ADR-102. Native HTML: ADR-103. College accents and logos: ADR-104.
+- Brand: ADR-006, `skills/brand-maricopa.md`, including its content rules (full college names on first reference, EEO statement, no superlatives, no emoji). Tuition is linked rather than shown as an amount, so the residency note isn't needed (BR-13).
 - Data level: Public (ADR-004).
 - No login.
 
@@ -139,12 +166,13 @@ Three tiers, cheapest first. AI handles the routine checks, and people make the 
 Apply when this branch is first pushed (ADR-007):
 
 - Ruleset on `main`: require a pull request, at least one approving review, and the `validate` status check. Block force pushes and deletion.
-- `CODEOWNERS`: data reviewers for `data/`; maintainers for `.github/`, `schema/`, `scripts/`, and `assets/`.
+- `CODEOWNERS`: Gordon at first, then an ARC maintainers team, for everything. Code paths (`.github/`, `schema/`, `scripts/`, `assets/`, `intake/`) stay with the people who maintain code.
 - Turn on Dependabot alerts, secret scanning, and push protection.
 - Actions: read-only `GITHUB_TOKEN` by default. Allow GitHub-authored actions plus a short named list (for example the link checker), each pinned to a commit SHA.
 - Require approval before workflows run for first-time outside contributors.
 - At least two org owners on `mcccd-arc`.
-- Turn on Issues (currently off) for the suggestion form. Leave Wiki and Projects off unless needed.
+- Turn on Issues (currently off) so intake submissions and problem reports have a home. Leave Wiki and Projects off unless needed.
+- Intake token: a fine-grained PAT for this repo only, with Issues: write, and an expiry date. Its owner and rotation steps go in the runbook.
 
 ## Out of scope
 

@@ -16,7 +16,8 @@
 
 - [ ] Facts (name, cost, duration, format, URL) come from the provider's official page, which I checked on the `lastVerified` date.
 - [ ] `type`, `industry`, `format`, and `region` use values from `data/vocab.json`.
-- [ ] Maricopa programs use the college's full name and `maricopa: true`; tuition costs set `costIsTuition`.
+- [ ] Maricopa programs list their colleges by key in `colleges`; tuition programs use `costType: "tuition"`.
+- [ ] Submissions: no submitter name or email anywhere in the PR, issue, or commits.
 - [ ] No superlatives ("the best"), no emoji.
 
 ### Code changes

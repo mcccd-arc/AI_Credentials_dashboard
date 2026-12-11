@@ -4,9 +4,9 @@
 
 ## Phase 0: Project setup (branch `setup/project-docs`)
 
-- [x] **T0.1** Copy the applicable Work Project Template files: ADRs, ARC area, brand and Pages skills, embed profile, `.gitignore`
-- [x] **T0.2** Write README, AGENTS, CLAUDE, SPEC, TAD, TASKS, RUNBOOK skeleton, ADR-100, ADR-101, prototype review
-- [ ] **T0.3** Gordon reviews SPEC and TAD; answer or assign the Open questions
+- [x] **T0.1** Copy the applicable Work Project Template files
+- [x] **T0.2** Write README, AGENTS, CLAUDE, SPEC, TAD, TASKS, RUNBOOK skeleton, ADRs 100–104, prototype review
+- [ ] **T0.3** Gordon reviews SPEC, TAD, and the proposed ADRs (102 intake, 104 college branding)
 - [ ] **T0.4** Push the branch and secure the repo (TAD, Repository security), then merge by PR
 
 ## Phase 1: Split the file, no visible change
@@ -24,9 +24,9 @@
 
 ## Phase 3: Data model and validation
 
-- [ ] **T3.1** Write `data/vocab.json`; normalize `type`, `industry`, `format`, `region` in all records
-- [ ] **T3.2** Rename fields (`occupations`, `languages`, `lastVerified`); add `maricopa`, `costNote`, `costIsTuition`
-- [ ] **T3.3** Write the three schemas and `scripts/validate.mjs` (schema, unique ids, vocab) (covers: CT-3)
+- [ ] **T3.1** Write `data/vocab.json` (including `audience`) and `data/colleges.json` (ten colleges; accents and tuition URLs marked [CONFIRM] until checked)
+- [ ] **T3.2** Migrate records: normalize the vocab fields; rename `occ`, `lang`, `updated`; add `audience`, `costType`, and optional `colleges`, `credits`, `costNote`
+- [ ] **T3.3** Write the schemas and `scripts/validate.mjs` (schema, unique ids, vocab and college keys) (covers: CT-3)
 - [ ] **T3.4** Add `.github/workflows/validate.yml`: validation (blocking), link check (warning) (covers: CT-3, CT-4)
 - [ ] **T3.5** Check: a deliberately broken test PR fails; `main` passes
 - [ ] **T3.6** Re-verify all 20 records against provider pages and set `lastVerified`
@@ -34,42 +34,61 @@
 ## Phase 4: Maricopa programs first
 
 - [ ] **T4.1** Default sort: Maricopa programs first, then most recently checked (covers: BR-2, BR-6)
-- [ ] **T4.2** Maricopa label on cards and a "Maricopa programs" filter (covers: BR-3, BR-5)
-- [ ] **T4.3** Tuition note for Maricopa programs (covers: BR-13)
-- [ ] **T4.4** Gather and add Maricopa AI and emerging-tech programs (certificates, degrees, noncredit, badges). Full college names. (needs: SPEC Open questions 3 and 4)
+- [ ] **T4.2** College names on cards; College and Audience filters (covers: BR-3, BR-5)
+- [ ] **T4.3** Tuition display: "Tuition varies by residency" with a link to the tuition page; tuition records ignore the cost filter (covers: BR-13; needs: SPEC Open question 8)
+- [ ] **T4.4** Gather Maricopa AI and emerging-tech programs (certificates, degrees, noncredit, badges) with full college names and `credits`
 - [ ] **T4.5** Update summary counts (covers: BR-10)
 
 ## Phase 5: Maricopa brand, accessibility, and safety
 
 - [ ] **T5.1** Replace the prototype theme with Maricopa `--brand-*` tokens on white, using system fonts; remove Google Fonts (covers: SF-1, ADR-006)
 - [ ] **T5.2** Render with DOM APIs (`textContent`); only `https://` links (covers: SF-2, SF-3)
-- [ ] **T5.3** Labels for every control, filter `fieldset`/`legend`, `role="status"` count, heading order, skip link, `<details>` FAQ, descriptive provider links (covers: BR-7, accessibility criteria)
+- [ ] **T5.3** Native elements throughout (ADR-103): labels, `fieldset`/`legend`, `input type="search"` and `"range"`, `select`, `details` FAQ, landmarks; `role="status"` count; heading order; skip link; descriptive provider links (covers: BR-7, accessibility criteria)
 - [ ] **T5.4** Focus ring, 12 px minimum text, demand badges with icon and text, reduced motion
 - [ ] **T5.5** Empty state with Clear filters; Reset clears search, filters, and sort (covers: BR-8, BR-9)
-- [ ] **T5.6** EEO statement in the standalone footer (covers: BR-15)
+- [ ] **T5.6** MCCCD logo in the standalone header; EEO statement in the footer (covers: BR-15)
 - [ ] **T5.7** Add an axe or pa11y scan to `validate.yml` (covers: CT-5)
 - [ ] **T5.8** Manual pass: keyboard only, NVDA or Narrator spot check, 320 px, 200% zoom
 
-## Phase 6: Contributing
+## Phase 6: College accents and logos (ADR-104)
 
-- [ ] **T6.1** `CONTRIBUTING.md`: three paths (issue form, GitHub web editor, local clone), with the field table (covers: CT-7)
-- [ ] **T6.2** Issue forms: Suggest a credential (dropdowns from `vocab.json`), Report a problem (covers: CT-6)
-- [ ] **T6.3** PR template data checklist; `CODEOWNERS` with reviewers (needs: SPEC Open question 2)
-- [ ] **T6.4** Write the AI verification instructions for Tier 2 of the review workflow (TAD)
-- [ ] **T6.5** Check: someone outside the project adds a credential without help
+- [ ] **T6.1** Get each college's primary color from its brand guide or Gordon's college design systems; check contrast; record in `colleges.json`
+- [ ] **T6.2** Export web-sized Identifier PNGs from `D:\AI\work\Logos` to `assets/logos/`; record the minimum sizes
+- [ ] **T6.3** Build a side-by-side comparison (header badge, beside the title, watermark) with real cards; Gordon picks one
+- [ ] **T6.4** Send the chosen design to District Marketing and Communications (needs: SPEC Open question 7)
+- [ ] **T6.5** Build the approved design (covers: BR-18, BR-19)
 
-## Phase 7: Publish and embed
+## Phase 7: Submission intake (ADR-102)
 
-- [ ] **T7.1** Decide the repo name (SPEC Open question 5) before turning on Pages
-- [ ] **T7.2** Turn on GitHub Pages (`main`, root) (`skills/github-pages.md`)
-- [ ] **T7.3** Embed mode `?embed=1` (covers: BR-14)
-- [ ] **T7.4** Gordon tests the iframe on an ai.maricopa.edu page; record the result and page URL in the TAD (needs: SPEC Open question 1)
-- [ ] **T7.5** Complete `docs/RUNBOOK.md`
-- [ ] **T7.6** Test every requirement and record the results below
+- [ ] **T7.1** Decide the intake tool (SPEC Open question 9)
+- [ ] **T7.2** Build the Google Form on the ARC shared drive (MCCCD-only, verified emails; native question types; choices from `vocab.json` and `colleges.json`) and its response sheet with status columns (covers: IN-1, IN-2, IN-3, IN-5)
+- [ ] **T7.3** Write `intake/Code.js`: on submit, open a `submission` issue with credential details only; write the issue URL back to the sheet (covers: IN-4)
+- [ ] **T7.4** Create the fine-grained token (Issues: write, this repo, with an expiry); store it in Script Properties; record the owner in the runbook
+- [ ] **T7.5** Add "Suggest a credential (Maricopa employees)" to the dashboard (covers: BR-17)
+- [ ] **T7.6** Check: a test submission becomes an issue with no personal data, then a PR that passes validation, then a merged record (covers: IN-6)
+
+## Phase 8: Contributing docs
+
+- [ ] **T8.1** `CONTRIBUTING.md`: how submissions are reviewed (the three tiers), how to edit data in GitHub's web editor, and how to clone for code changes (covers: CT-7)
+- [ ] **T8.2** `CODEOWNERS` (Gordon to start); PR template data checklist
+- [ ] **T8.3** Write the instructions for Tier 2 AI verification
+
+## Phase 9: Publish and embed
+
+- [ ] **T9.1** Turn on GitHub Pages (`main`, root) (`skills/github-pages.md`)
+- [ ] **T9.2** Embed mode `?embed=1` (covers: BR-14)
+- [ ] **T9.3** Gordon tests the iframe on an ai.maricopa.edu page; record the result and page URL in the TAD (needs: SPEC Open question 1)
+- [ ] **T9.4** Complete `docs/RUNBOOK.md`
+- [ ] **T9.5** Test every requirement and record the results below
+
+Pages can be turned on earlier (after Phase 1) if Gordon wants to test the iframe sooner. The URL won't change.
 
 ## Later (P2)
 
-- [ ] **T8.1** Monthly scheduled workflow: issue listing stale records and dead links (covers: CT-8)
+- [ ] **T10.1** Monthly scheduled workflow: issue listing stale records and dead links (covers: CT-8)
+- [ ] **T10.2** GitHub Action: an issue labeled `approved` opens the PR (covers: IN-8)
+- [ ] **T10.3** Email the submitter the outcome (covers: IN-7)
+- [ ] **T10.4** Add ARC domain members as a maintainers team; update `CODEOWNERS` and the ruleset
 
 ## Test results
 

@@ -24,10 +24,16 @@
 | Source code and data | `mcccd-arc/AI_Credentials_dashboard` | `mcccd-arc` org |
 | Live site | GitHub Pages from `main`, root | `mcccd-arc` org |
 | Embed | [Drupal page and block] | ai.maricopa.edu content editor |
+| Submission form and intake sheet | [form and sheet names], ARC shared drive | ARC shared drive |
+| Intake Apps Script | Bound to the intake sheet; source in `intake/` | [Google account that owns the trigger] |
 
 ## Secrets and credentials
 
-None. The site has no backend, API keys, or tokens. Workflows use the built-in `GITHUB_TOKEN` (read-only by default). If a secret is ever added, list it here with its owner and how to rotate it.
+The site itself has none. Workflows use the built-in `GITHUB_TOKEN` (read-only by default).
+
+| Secret | Where it lives | Owner | How to rotate |
+|---|---|---|---|
+| `GITHUB_TOKEN` for intake (fine-grained PAT: this repo, Issues: write) | Intake Apps Script → Project Settings → Script Properties | [person] | Before it expires (expiry: [date]): create a new token with the same scope, replace the Script Property, revoke the old one |
 
 ## Deploy
 
@@ -48,13 +54,16 @@ None. The site has no backend, API keys, or tokens. Workflows use the built-in `
 | Review data PRs | As they arrive | Follow the review workflow in `docs/TAD.md` |
 | Re-verify stale records | Monthly | Work through the scheduled issue; update `lastVerified` |
 | Add new Maricopa programs | Each term | [steps] |
+| Process submissions | As they arrive | Review the `submission` issue → open a PR → merge or decline → set the sheet row's status |
+| Refresh college logos | When a college updates its identity | Re-export the Identifier PNG to `assets/logos/`; update `colleges.json` |
 
 ## Transfer ownership
 
 1. Make sure the new owner is an owner of the `mcccd-arc` org.
 2. Update `CODEOWNERS` and the branch ruleset's reviewers.
 3. Give the new owner edit access to the ai.maricopa.edu page that embeds the site.
-4. Update the table at the top of this runbook.
+4. Intake: the new owner re-creates the `onFormSubmit` trigger under their account and deletes the old one, creates a new token, and replaces the Script Property.
+5. Update the table at the top of this runbook.
 
 ## Known issues and gotchas
 

@@ -30,14 +30,17 @@ Don't reopen these unless Gordon asks. To change one, write a new ADR.
 - **ADR-007, ownership:** the repo lives in `mcccd-arc`. Changes arrive by pull request. Keep `docs/RUNBOOK.md` current.
 - **ADR-008, areas:** values come from `docs/areas/arc/AREA.md`.
 - **ADR-101, no simulated features:** no button, status, or FAQ text for work that doesn't happen. Pull Data NOW, Source Manager, and the Ask box are removed. Bringing one back requires a real process and a new ADR.
+- **ADR-102, intake (proposed):** employees suggest credentials through an MCCCD-only Google Form. An Apps Script opens a GitHub issue with credential details only. Submitter emails stay in the intake sheet on the ARC shared drive and never reach GitHub.
+- **ADR-103, native HTML:** use the native element or input type (`button`, `select`, `fieldset`, `details`, `dialog`, `input type="date|url|number|search|range"`) and style it. Never imitate a control with `div`s, ARIA, and scripts.
+- **ADR-104, college accents and logos (proposed):** one-college cards get that college's accent and its official Identifier logo beside the name. No watermarks, no altered logos, and college colors aren't used as text unless they pass 4.5:1.
 
-ADR-005 (sign-in) and ADR-009 (document track) aren't copied here, since the site is public and stores nothing.
+ADR-005 (sign-in) and ADR-009 (document track) aren't copied here. The site is public and stores nothing; the intake form uses MCCCD sign-in through Google Forms.
 
 ## Project rules
 
 1. **Escape all data.** Contributors outside the team edit the data. Insert record fields with `textContent` or DOM APIs, never `innerHTML` with data. Render a URL as a link only if it starts with `https://`.
 2. **Don't invent credential facts.** Costs, durations, formats, and URLs come from the provider's official page. If you can't verify a value, leave it out and say so in the PR.
-3. **Maricopa programs first.** The default sort puts `maricopa: true` records on top. Use full college names ("Rio Salado College", not "RSC"). A tuition cost gets "\*Maricopa County Residents" (`costIsTuition`).
+3. **Maricopa programs first.** A record is a Maricopa program when its `colleges` list isn't empty. The default sort puts those first. Use full college names in text ("Rio Salado College", not "RSC"). Tuition programs use `costType: "tuition"` and link to the official tuition page instead of showing a dollar amount.
 4. **Brand content rules:** no superlatives or comparisons ("the best program"), no emoji, and the EEO statement on the standalone page.
 5. **Separate data commits from code commits**, and separate PRs where practical, so content reviewers don't need to read code.
 6. **Document every function with JSDoc.** Keep the code readable over clever. The maintainers may not be developers.
@@ -48,7 +51,9 @@ ADR-005 (sign-in) and ADR-009 (document track) aren't copied here, since the sit
 The field table is in `docs/TAD.md` (Data → Credential record). In short:
 
 - `id`: unique kebab-case slug; never change an existing one.
-- `cost`: integer US dollars, `0` = free. Ongoing fees go in `costNote`.
+- `costType`: `fixed` (with `cost` in whole US dollars, `0` = free) or `tuition` (no `cost`; add `credits` if known). Ongoing fees go in `costNote`.
+- `colleges`: keys from `data/colleges.json`, never spelled-out names. `org` stays the issuer as displayed.
+- `audience`: one or more of the `audience` values in `vocab.json`.
 - `lastVerified`: `YYYY-MM-DD`, the date a person (or an AI check a person approved) last confirmed the record against the provider page.
 - `type`, `industry`, `format`, `region`: values must come from `data/vocab.json`, exactly as written there. To add a value, change `vocab.json` in the same PR and say why.
 - Keep `credentials.json` sorted by `id` with two-space indentation, so diffs stay small.
@@ -61,7 +66,8 @@ When asked to check data PRs or stale records (`docs/TAD.md`, Data review workfl
 - Open the record's `url` and compare name, cost, duration, format, and organization.
 - Report a table: field | record value | provider page value | match / mismatch / couldn't find.
 - Don't guess. If the page is unclear, blocks automated access, or has moved, mark it for human review.
-- Never change `signal` or `maricopa`, and never merge. Those are human decisions.
+- Never change `signal` or `colleges`, and never merge. Those are human decisions.
+- For intake submissions, work only from the GitHub issue. Never copy submitter identity from anywhere into GitHub.
 
 ## Working locally
 
@@ -88,6 +94,8 @@ When asked to check data PRs or stale records (`docs/TAD.md`, Data review workfl
 |---|---|
 | Site | repo root: `index.html`, `assets/`, `data/` (ADR-100) |
 | Schemas and validation script | `schema/`, `scripts/` |
+| Submission intake Apps Script (no IDs or secrets) | `intake/` |
+| College logos | `assets/logos/` (official Identifier files only) |
 | Requirements, design, tasks, runbook | `docs/` |
 | Decisions | `docs/ADRs/`; project ADRs are numbered from ADR-100 |
 | Area details | `docs/areas/arc/AREA.md` |
