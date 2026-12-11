@@ -57,7 +57,7 @@ The field table is in `docs/TAD.md` (Data → Credential record). In short:
 - `lastVerified`: `YYYY-MM-DD`, the date a person (or an AI check a person approved) last confirmed the record against the provider page.
 - `type`, `industry`, `format`, `region`: values must come from `data/vocab.json`, exactly as written there. To add a value, change `vocab.json` in the same PR and say why.
 - Keep `credentials.json` sorted by `id` with two-space indentation, so diffs stay small.
-- Before Phase 1 is done, the data is still the `window.CREDENTIALS` array in `index.html`, using the prototype's field names.
+- Until Phase 3, `data/credentials.json` still uses the prototype's field names (`occ`, `lang`, `updated`).
 
 ## Verifying a credential (Tier 2 review)
 
@@ -71,8 +71,7 @@ When asked to check data PRs or stale records (`docs/TAD.md`, Data review workfl
 
 ## Working locally
 
-- Prototype (before Phase 1): open `index.html` directly.
-- After Phase 1: `python -m http.server 8000`, then `http://localhost:8000` (and `?embed=1`).
+- `python -m http.server 8000`, then `http://localhost:8000` (and `?embed=1` once Phase 9 adds it). Opening `index.html` from disk can't load the JSON.
 - Check every UI change at 320 px wide, with the keyboard only, and in embed mode.
 
 ## Before you finish a change

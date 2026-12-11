@@ -40,8 +40,7 @@ A searchable, filterable list of certifications, microcredentials, digital badge
 
 ## Run it locally
 
-- **Now (prototype):** open `index.html` in a browser.
-- **After Phase 1:** the page loads JSON, so it needs a local server. In the repo folder, run `python -m http.server 8000`, then open `http://localhost:8000`.
+The page loads its data from JSON files, so it needs a local web server. Opening `index.html` directly shows an error. In the repo folder, run `python -m http.server 8000`, then open `http://localhost:8000`.
 
 ## Contributing
 

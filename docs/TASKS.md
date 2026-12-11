@@ -11,9 +11,9 @@
 
 ## Phase 1: Split the file, no visible change
 
-- [ ] **T1.1** Move CSS to `assets/css/styles.css` and JavaScript to `assets/js/` as ES modules, with JSDoc on every function (covers: CT-2)
-- [ ] **T1.2** Move the 20 records to `data/credentials.json` (pretty-printed, sorted by `id`), FAQ to `data/faq.json`, and recommendations to `data/sources.json`; load with `fetch` (covers: CT-1)
-- [ ] **T1.3** Check: served with `python -m http.server`, the page looks and works the same as `main`
+- [x] **T1.1** Move CSS to `assets/css/styles.css` and JavaScript to `assets/js/` as ES modules, with JSDoc on every function (covers: CT-2)
+- [x] **T1.2** Move the 20 records to `data/credentials.json` (pretty-printed, sorted by `id`), FAQ to `data/faq.json`, and recommendations to `data/sources.json`; load with `fetch` (covers: CT-1)
+- [x] **T1.3** Check: served with `python -m http.server`, the page looks and works the same as `main` (2026-12-11: compared side by side in Chrome. Cards, stats, search, filters, sorts, reset, FAQ, Ask box, Source Manager, and Pull button all match. The only difference is the order of ties: same-count filter options are now A→Z, and same-cost cards in the cost sorts are by name, so the display doesn't depend on record order in the file. No console errors.)
 
 ## Phase 2: Remove simulated features and fix the text (ADR-101)
 
