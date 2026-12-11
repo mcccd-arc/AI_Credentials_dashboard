@@ -67,13 +67,13 @@
 
 ## Phase 9: Publish and embed
 
-- [ ] **T9.1** Turn on GitHub Pages (`main`, root) (`skills/github-pages.md`)
+- [x] **T9.1** Turn on GitHub Pages (`main`, root) (`skills/github-pages.md`). On since 2026-12-11, HTTPS enforced: https://mcccd-arc.github.io/AI_Credentials_dashboard/
 - [ ] **T9.2** Embed mode `?embed=1` (covers: BR-14)
 - [ ] **T9.3** Gordon tests the iframe on an ai.maricopa.edu page; record the result and page URL in the TAD (needs: SPEC Open question 1)
 - [ ] **T9.4** Complete `docs/RUNBOOK.md`
 - [ ] **T9.5** Test every requirement and record the results below
 
-Pages can be turned on earlier (after Phase 1) if Gordon wants to test the iframe sooner. The URL won't change.
+Pages was turned on early (2026-12-11, after Phase 1) so Gordon can test the iframe. Until Phase 9, the live site shows each phase as it merges, including the prototype's simulated features until Phase 2.
 
 ## Later (P2)
 
