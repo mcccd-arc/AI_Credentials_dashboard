@@ -12,7 +12,6 @@
   - Public repository with no sign-in on the site (ADR-100).
   - The repo keeps its original name, `AI_Credentials_dashboard`, instead of `arc-<short-name>`, so the Pages URL stays stable (decided 2026-12-11).
   - The submission intake uses the district Google Workspace (ADR-102).
-  - College logos are served from the repo (ADR-104).
 
 ## Purpose
 
@@ -55,13 +54,13 @@ Help students, employees, and community members find certifications, microcreden
 | BR-10 | The dashboard shall show summary counts: credentials listed, Maricopa programs, fields covered, and free options. | P1 |
 | BR-11 | The dashboard shall show an FAQ that explains what each field means, how the data is gathered and checked, and what the demand levels mean. | P0 |
 | BR-12 | The dashboard shall show a list of places to find more credentials. | P1 |
-| BR-13 | Where a credential's cost is tuition, the card shall say "Tuition varies by residency" and link to the official tuition page, instead of showing a dollar amount. | P0 |
+| BR-13 | Where a credential's cost is tuition, the card shall say "Tuition varies by residency" and link to the district tuition and fees page (https://www.maricopa.edu/students/tuition-payment-information/tuition-fees), instead of showing a dollar amount. | P0 |
 | BR-14 | Where the page is opened with `?embed=1`, the dashboard shall hide its masthead and footer and stay fully usable in a frame 320 px wide or wider. | P0 |
 | BR-15 | While not in embed mode, the page shall show the district EEO / non-discrimination statement. | P0 |
 | BR-16 | If the data can't be loaded, then the dashboard shall show a plain-language message and a way to try again. | P0 |
 | BR-17 | The dashboard shall link to the submission form as "Suggest a credential (Maricopa employees)", opening in a new tab. | P0 |
-| BR-18 | Where a Maricopa program is offered by one college, the card shall show that college's accent color and identifier logo, as set out in ADR-104. | P1 |
-| BR-19 | Where a Maricopa program is offered by more than one college, the card shall list the colleges by name and use the district accent instead of one college's. | P1 |
+| BR-18 | Where a Maricopa program is offered by one college, the card shall show that college's accent color and identifier logo (ADR-104). | Deferred |
+| BR-19 | Where a Maricopa program is offered by more than one college, the card shall list the colleges by name and use the district accent. | Deferred |
 
 ### Safety and privacy (SF)
 
@@ -113,7 +112,6 @@ CT-6 (GitHub issue form) was replaced by the intake requirements below.
 - Every control has a visible, programmatically associated `<label>`. Filter groups use `fieldset` and `legend`.
 - The result count is a `role="status"` region (BR-7).
 - Demand badges and college labels pair text with an icon or logo. Color is never the only signal.
-- College accent colors are decorative and never carry text unless the pairing passes 4.5:1. College logos next to the college's name have empty `alt` so the name isn't read twice.
 - Visible focus on every interactive element (sky ring with a brand-blue outer ring, per `skills/brand-maricopa.md`).
 - Headings in order: `h1` page title, `h2` for Results, Where to find more, and FAQ; `h3` card titles.
 - Text contrast of at least 4.5:1. Minimum text size 12 px; teal text no smaller than 14 px.
@@ -127,14 +125,16 @@ CT-6 (GitHub issue form) was replaced by the intake requirements below.
 - The keyword "Ask a question" box.
 - Visitor accounts, saved favorites, or comparisons.
 - Storing anything a visitor types.
-- Submissions from students and the public through the form. They can't sign in to it. The FAQ points them to the ARC contact instead (Open question 8).
+- Submissions from the public. Limiting the form to employees keeps out spam and program pitches, and means every suggestion has had a first look from a Maricopa employee.
+- Submissions from students, for now. If they're allowed later, the intake moves to a custom form that accepts known Maricopa domains, recorded in a new ADR (ADR-005 doesn't allow opening an app to *Anyone*).
+- College colors and logos on cards (ADR-104, deferred to a future sprint).
 - Calculating tuition amounts (BR-13 links to the official page instead).
 
 ## Done when
 
 - [ ] Every P0 requirement passes when tested by hand.
 - [ ] The page meets ADR-001: keyboard pass, automated scan, and screen reader spot check, standalone and inside an iframe.
-- [ ] Colors come from the Maricopa `--brand-*` tokens on a white background (ADR-006), plus approved college accents (ADR-104).
+- [ ] Colors come from the Maricopa `--brand-*` tokens on a white background (ADR-006).
 - [ ] The page passes the checklist in `profiles/embed/PROFILE.md`, except the items ADR-100 changes.
 - [ ] A test submission travels from the form to a merged record without anyone needing GitHub except the maintainer.
 - [ ] `docs/RUNBOOK.md` is complete, including the intake token and its owner.
@@ -148,8 +148,12 @@ CT-6 (GitHub issue form) was replaced by the intake requirements below.
 | 2 | Review plan: start with Gordon as the only maintainer, adjust as we go, then add ARC domain members as a GitHub team. When to expand, and who? | Gordon |
 | 3 | Does this replace the "Professional Development Opportunities in AI" Google Sheet or absorb it? The `audience` field is added either way. | Gordon (research) |
 | 6 | Who writes the demand-level rubric (high, medium, low), and is a level required for Maricopa programs? | Gordon + tri-chairs |
-| 7 | Will District Marketing and Communications approve college logos and accent colors on cards (ADR-104)? | Gordon → Marketing |
-| 8 | Official tuition page: one district page, or each college's own page? (URL **[CONFIRM]**.) And which contact should students and the public use to suggest a credential? | Gordon |
-| 9 | Intake tool: start with a Google Form (recommended, ADR-102) or go straight to a custom Apps Script form? | Gordon |
+| 10 | Should students be able to suggest credentials? If so, build a custom form limited to known Maricopa domains. | Gordon |
 
-Resolved 2026-12-11: repo name stays as is (was 5); `colleges` and `audience` fields added (was 4).
+Resolved 2026-12-11:
+
+- Repo name stays as is (was 5).
+- `colleges` and `audience` fields added (was 4).
+- Intake is a Google Form, employees only (was 9).
+- Tuition links to the district tuition and fees page (was 8).
+- College logos and colors deferred (was 7).

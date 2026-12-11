@@ -1,6 +1,6 @@
 # ADR-102: Employees suggest credentials through a signed-in form, not GitHub
 
-- **Status:** Proposed (recommended approach; SPEC Open question 9)
+- **Status:** Accepted
 - **Date:** 2026-12-11
 - **Applies to:** this project
 
@@ -24,7 +24,7 @@ Other constraints:
 | **Google Form, restricted to MCCCD, plus a small Apps Script** | Sign-in, identity, storage, and email come for free. Quick to set up, and easy to change. **Recommended to start.** |
 | Custom Apps Script web app form | Full control over layout, validation, and branding, but more to build and maintain. Move here if the Google Form's limits start to hurt. |
 
-## Decision (proposed)
+## Decision
 
 1. **Form:** a Google Form on the ARC shared drive, limited to *Maricopa County Community College District*, with "collect email addresses" set to verified. Questions match the credential fields. Choice questions are generated from `vocab.json` and `colleges.json` (Google Forms has native URL validation, numbers, dropdowns, and checkboxes).
 2. **Intake sheet:** responses land in a linked Sheet on the ARC shared drive. Submitter emails stay there (internal).
@@ -45,7 +45,7 @@ Other constraints:
 
 **Negative:**
 
-- Students and the public can't use the form.
+- Students and the public can't use the form. That's intended. Public submissions would invite spam and program pitches, and an employee submitter is a first filter. If students are allowed later, the intake moves to a custom form limited to known Maricopa domains, under a new ADR.
 - One more moving part: a token that expires and must be rotated, and an Apps Script trigger owned by a person's account (ADR-007 runbook transfer steps apply).
 - Google Forms layout and branding are limited, and choice lists must be kept in step with `vocab.json`. A small script can rebuild them.
 

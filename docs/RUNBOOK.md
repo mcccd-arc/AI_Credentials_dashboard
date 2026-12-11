@@ -55,7 +55,6 @@ The site itself has none. Workflows use the built-in `GITHUB_TOKEN` (read-only b
 | Re-verify stale records | Monthly | Work through the scheduled issue; update `lastVerified` |
 | Add new Maricopa programs | Each term | [steps] |
 | Process submissions | As they arrive | Review the `submission` issue → open a PR → merge or decline → set the sheet row's status |
-| Refresh college logos | When a college updates its identity | Re-export the Identifier PNG to `assets/logos/`; update `colleges.json` |
 
 ## Transfer ownership
 

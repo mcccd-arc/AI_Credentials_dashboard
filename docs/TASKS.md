@@ -6,7 +6,7 @@
 
 - [x] **T0.1** Copy the applicable Work Project Template files
 - [x] **T0.2** Write README, AGENTS, CLAUDE, SPEC, TAD, TASKS, RUNBOOK skeleton, ADRs 100–104, prototype review
-- [ ] **T0.3** Gordon reviews SPEC, TAD, and the proposed ADRs (102 intake, 104 college branding)
+- [ ] **T0.3** Gordon reviews SPEC and TAD (ADR-102 accepted; ADR-104 deferred, 2026-12-11)
 - [ ] **T0.4** Push the branch and secure the repo (TAD, Repository security), then merge by PR
 
 ## Phase 1: Split the file, no visible change
@@ -24,7 +24,7 @@
 
 ## Phase 3: Data model and validation
 
-- [ ] **T3.1** Write `data/vocab.json` (including `audience`) and `data/colleges.json` (ten colleges; accents and tuition URLs marked [CONFIRM] until checked)
+- [ ] **T3.1** Write `data/vocab.json` (including `audience`), `data/colleges.json` (ten colleges, key and full name), and `data/site.json` (tuition URL; form URL once it exists)
 - [ ] **T3.2** Migrate records: normalize the vocab fields; rename `occ`, `lang`, `updated`; add `audience`, `costType`, and optional `colleges`, `credits`, `costNote`
 - [ ] **T3.3** Write the schemas and `scripts/validate.mjs` (schema, unique ids, vocab and college keys) (covers: CT-3)
 - [ ] **T3.4** Add `.github/workflows/validate.yml`: validation (blocking), link check (warning) (covers: CT-3, CT-4)
@@ -35,7 +35,7 @@
 
 - [ ] **T4.1** Default sort: Maricopa programs first, then most recently checked (covers: BR-2, BR-6)
 - [ ] **T4.2** College names on cards; College and Audience filters (covers: BR-3, BR-5)
-- [ ] **T4.3** Tuition display: "Tuition varies by residency" with a link to the tuition page; tuition records ignore the cost filter (covers: BR-13; needs: SPEC Open question 8)
+- [ ] **T4.3** Tuition display: "Tuition varies by residency" with a link to the district tuition and fees page; tuition records ignore the cost filter (covers: BR-13)
 - [ ] **T4.4** Gather Maricopa AI and emerging-tech programs (certificates, degrees, noncredit, badges) with full college names and `credits`
 - [ ] **T4.5** Update summary counts (covers: BR-10)
 
@@ -46,21 +46,13 @@
 - [ ] **T5.3** Native elements throughout (ADR-103): labels, `fieldset`/`legend`, `input type="search"` and `"range"`, `select`, `details` FAQ, landmarks; `role="status"` count; heading order; skip link; descriptive provider links (covers: BR-7, accessibility criteria)
 - [ ] **T5.4** Focus ring, 12 px minimum text, demand badges with icon and text, reduced motion
 - [ ] **T5.5** Empty state with Clear filters; Reset clears search, filters, and sort (covers: BR-8, BR-9)
-- [ ] **T5.6** MCCCD logo in the standalone header; EEO statement in the footer (covers: BR-15)
+- [ ] **T5.6** Text header ("Maricopa Community Colleges · AI Resource Center"); EEO statement in the footer (covers: BR-15)
 - [ ] **T5.7** Add an axe or pa11y scan to `validate.yml` (covers: CT-5)
 - [ ] **T5.8** Manual pass: keyboard only, NVDA or Narrator spot check, 320 px, 200% zoom
 
-## Phase 6: College accents and logos (ADR-104)
-
-- [ ] **T6.1** Get each college's primary color from its brand guide or Gordon's college design systems; check contrast; record in `colleges.json`
-- [ ] **T6.2** Export web-sized Identifier PNGs from `D:\AI\work\Logos` to `assets/logos/`; record the minimum sizes
-- [ ] **T6.3** Build a side-by-side comparison (header badge, beside the title, watermark) with real cards; Gordon picks one
-- [ ] **T6.4** Send the chosen design to District Marketing and Communications (needs: SPEC Open question 7)
-- [ ] **T6.5** Build the approved design (covers: BR-18, BR-19)
-
 ## Phase 7: Submission intake (ADR-102)
 
-- [ ] **T7.1** Decide the intake tool (SPEC Open question 9)
+- [x] **T7.1** Decide the intake tool: Google Form, employees only (2026-12-11)
 - [ ] **T7.2** Build the Google Form on the ARC shared drive (MCCCD-only, verified emails; native question types; choices from `vocab.json` and `colleges.json`) and its response sheet with status columns (covers: IN-1, IN-2, IN-3, IN-5)
 - [ ] **T7.3** Write `intake/Code.js`: on submit, open a `submission` issue with credential details only; write the issue URL back to the sheet (covers: IN-4)
 - [ ] **T7.4** Create the fine-grained token (Issues: write, this repo, with an expiry); store it in Script Properties; record the owner in the runbook
@@ -89,6 +81,8 @@ Pages can be turned on earlier (after Phase 1) if Gordon wants to test the ifram
 - [ ] **T10.2** GitHub Action: an issue labeled `approved` opens the PR (covers: IN-8)
 - [ ] **T10.3** Email the submitter the outcome (covers: IN-7)
 - [ ] **T10.4** Add ARC domain members as a maintainers team; update `CODEOWNERS` and the ruleset
+- [ ] **T10.5** College accents and Identifier logos (ADR-104, deferred): see that ADR for what's known; drop the colors if the page gets too loud (covers: BR-18, BR-19)
+- [ ] **T10.6** MCCCD logo (RGB SVG) in the standalone header
 
 ## Test results
 

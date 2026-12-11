@@ -33,10 +33,10 @@ assets/
   js/filters.js                 Pure functions: match, search, sort (Maricopa first)
   js/render.js                  Cards, filters, stats, FAQ, sources (DOM APIs only)
   js/util.js                    safeUrl, date formatting, debounce
-  logos/<college-key>.png       Official college Identifier marks, web-sized (ADR-104)
 data/
   credentials.json              Credential records
-  colleges.json                 The ten colleges: key, full name, accent color, logo, tuition URL
+  colleges.json                 The ten colleges: key and full name
+  site.json                     Site settings: tuition page URL, submission form URL
   vocab.json                    Allowed values: type, industry, format, region, audience
   faq.json                      FAQ entries
   sources.json                  "Where to find more credentials"
@@ -66,7 +66,7 @@ CONTRIBUTING.md
 | `index.html` | Landmarks, headings, labeled controls, status region, EEO footer | BR-7, BR-15, accessibility criteria |
 | `main.js` | Load the JSON files, handle load errors, set embed mode, start rendering | BR-14, BR-16, CT-2 |
 | `filters.js` | Search, filter groups (college, audience, and the rest), cost limit, sort orders (default: Maricopa first, then most recently checked) | BR-2, BR-4, BR-5, BR-6, BR-9 |
-| `render.js` | Cards, college names, accents, and logos, tuition link, demand badges with icon and text, empty state, counts, FAQ (`<details>`), sources, Suggest link | BR-1, BR-3, BR-8, BR-10–13, BR-17–19, SF-2, SF-3 |
+| `render.js` | Cards, college names, tuition link, demand badges with icon and text, empty state, counts, FAQ (`<details>`), sources, Suggest link | BR-1, BR-3, BR-8, BR-10–13, BR-17, SF-2, SF-3 |
 | `styles.css` | Brand tokens on a white background, focus ring, reduced motion, 320 px reflow, embed rules | BR-14, ADR-001, ADR-006 |
 | `data/*.json` + `schema/` | Content, separate from code, with allowed values | CT-1 |
 | `validate.yml` + `scripts/validate.mjs` | Block bad data; report dead links; accessibility scan | CT-3, CT-4, CT-5 |
@@ -87,13 +87,13 @@ Nothing (SF-1). No cookies, browser storage, analytics, or outside requests.
 | `id` | string | yes | Unique kebab-case slug. Never changes. |
 | `name` | string | yes | Official name |
 | `org` | string | yes | Who issues the credential, as shown on the card (e.g. "Google", "Rio Salado College", "Maricopa Community Colleges") |
-| `colleges` | string[] | no | Keys from `colleges.json` (e.g. `rio-salado`) for every Maricopa college that offers it. Non-empty means it's a Maricopa program (BR-2, BR-3, BR-18, BR-19). |
+| `colleges` | string[] | no | Keys from `colleges.json` (e.g. `rio-salado`) for every Maricopa college that offers it. Non-empty means it's a Maricopa program (BR-2, BR-3). |
 | `audience` | enum[] | yes | From `vocab.json`: Students, Employees, Community |
 | `type` | enum | yes | From `vocab.json`: Certification, Certificate, Microcredential, Digital Badge, Industry Credential (plus any Maricopa program types added, such as Certificate of Completion) |
 | `industry` | enum | yes | From `vocab.json` |
 | `skills` | string[] | yes | 3 to 6 short tags |
 | `desc` | string | yes | One or two plain-language sentences |
-| `costType` | enum | yes | `fixed` or `tuition`. `tuition` shows "Tuition varies by residency" and links to the college's tuition page (BR-13). |
+| `costType` | enum | yes | `fixed` or `tuition`. `tuition` shows "Tuition varies by residency" and links to the district tuition page in `site.json` (BR-13). |
 | `cost` | integer | when `fixed` | US dollars; `0` = free. Leave out for `tuition`. |
 | `credits` | number | no | Credit hours for credit programs, so visitors can estimate cost |
 | `costNote` | string | no | Renewal fees, memberships, or what the cost covers |
@@ -111,7 +111,7 @@ Renamed from the prototype: `occ` → `occupations`, `lang` → `languages`, `up
 **Why `colleges` and not just `org`:** `org` is display text for the issuer, and it holds only one name. `colleges` is a list of fixed keys, which gives:
 
 - programs offered at several colleges (one record, every college credited and filterable)
-- reliable lookups for accent color, logo, and tuition link, instead of matching spelled-out names
+- reliable lookups by key instead of matching spelled-out names (and room for college colors or logos later, ADR-104)
 - a college credited even when the issuer is someone else (a Google certificate taught through a college)
 - a clean "College" filter
 - the Maricopa flag derived from it (non-empty `colleges`), so there's no separate field to keep in step
@@ -123,7 +123,8 @@ Tuition-based records ignore the max-cost filter and stay visible. The filter's 
 - `faq.json`: `[{ "id", "question", "answer" }]`. Answers are plain text; paragraphs are separated by blank lines.
 - `sources.json`: `[{ "name", "url", "category", "why" }]`. `category` comes from `vocab.json`.
 - `vocab.json`: `{ "type": [], "industry": [], "format": [], "region": [], "audience": [], "sourceCategory": [] }`. Filter labels are generated from these lists in this order.
-- `colleges.json`: `[{ "key", "name", "accent", "logo", "tuitionUrl" }]` for the ten colleges. `accent` is checked for contrast before use (ADR-104).
+- `colleges.json`: `[{ "key", "name" }]` for the ten colleges.
+- `site.json`: `{ "tuitionUrl": "https://www.maricopa.edu/students/tuition-payment-information/tuition-fees", "suggestFormUrl": "..." }`. One place to change links the page uses.
 
 ### Intake sheet (internal, ARC shared drive)
 
@@ -148,15 +149,15 @@ Three tiers, cheapest first. AI handles the routine checks, and people make the 
 - Maricopa district brand (`skills/brand-maricopa.md`): `--brand-*` tokens, system font stack, **white background**, and minimal chrome so the page blends into an ai.maricopa.edu page.
 - Brand blue for headings and primary buttons, brand black for body text, teal only at 14 px or larger, companion colors as fills only (at most two companions). Status fills carry brand-black text.
 - Demand badges: high, medium, and low each pair a fill with a distinct icon and the word.
-- College accents and Identifier logos on one-college cards; names only on multi-college cards (ADR-104, proposed). No watermarks.
-- The standalone header carries the official MCCCD logo with alt text. In embed mode the host page carries it.
+- College names as text only. College colors and logos are deferred (ADR-104).
+- Standalone header: "Maricopa Community Colleges · AI Resource Center" set in text. The official MCCCD logo (an RGB SVG exists) can be added later. In embed mode the host page carries the branding.
 - Native controls styled with CSS, never rebuilt (ADR-103).
 - Remove the prototype's Fraunces and Space Mono Google Fonts, the dotted paper background, and the editorial styling.
 
 ## Constraints
 
 - Accessibility: ADR-001 (WCAG 2.2 AA). Key criteria are in the SPEC.
-- Static site: ADR-100. Simulated features removed: ADR-101. Submission intake: ADR-102. Native HTML: ADR-103. College accents and logos: ADR-104.
+- Static site: ADR-100. Simulated features removed: ADR-101. Submission intake: ADR-102. Native HTML: ADR-103. College accents and logos: ADR-104 (deferred).
 - Brand: ADR-006, `skills/brand-maricopa.md`, including its content rules (full college names on first reference, EEO statement, no superlatives, no emoji). Tuition is linked rather than shown as an amount, so the residency note isn't needed (BR-13).
 - Data level: Public (ADR-004).
 - No login.

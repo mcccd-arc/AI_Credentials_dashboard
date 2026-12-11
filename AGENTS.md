@@ -30,9 +30,9 @@ Don't reopen these unless Gordon asks. To change one, write a new ADR.
 - **ADR-007, ownership:** the repo lives in `mcccd-arc`. Changes arrive by pull request. Keep `docs/RUNBOOK.md` current.
 - **ADR-008, areas:** values come from `docs/areas/arc/AREA.md`.
 - **ADR-101, no simulated features:** no button, status, or FAQ text for work that doesn't happen. Pull Data NOW, Source Manager, and the Ask box are removed. Bringing one back requires a real process and a new ADR.
-- **ADR-102, intake (proposed):** employees suggest credentials through an MCCCD-only Google Form. An Apps Script opens a GitHub issue with credential details only. Submitter emails stay in the intake sheet on the ARC shared drive and never reach GitHub.
+- **ADR-102, intake:** employees suggest credentials through an MCCCD-only Google Form. An Apps Script opens a GitHub issue with credential details only. Submitter emails stay in the intake sheet on the ARC shared drive and never reach GitHub.
 - **ADR-103, native HTML:** use the native element or input type (`button`, `select`, `fieldset`, `details`, `dialog`, `input type="date|url|number|search|range"`) and style it. Never imitate a control with `div`s, ARIA, and scripts.
-- **ADR-104, college accents and logos (proposed):** one-college cards get that college's accent and its official Identifier logo beside the name. No watermarks, no altered logos, and college colors aren't used as text unless they pass 4.5:1.
+- **ADR-104, college colors and logos: deferred.** Show college names as text only. Don't add logos or college colors unless Gordon schedules it.
 
 ADR-005 (sign-in) and ADR-009 (document track) aren't copied here. The site is public and stores nothing; the intake form uses MCCCD sign-in through Google Forms.
 
@@ -40,7 +40,7 @@ ADR-005 (sign-in) and ADR-009 (document track) aren't copied here. The site is p
 
 1. **Escape all data.** Contributors outside the team edit the data. Insert record fields with `textContent` or DOM APIs, never `innerHTML` with data. Render a URL as a link only if it starts with `https://`.
 2. **Don't invent credential facts.** Costs, durations, formats, and URLs come from the provider's official page. If you can't verify a value, leave it out and say so in the PR.
-3. **Maricopa programs first.** A record is a Maricopa program when its `colleges` list isn't empty. The default sort puts those first. Use full college names in text ("Rio Salado College", not "RSC"). Tuition programs use `costType: "tuition"` and link to the official tuition page instead of showing a dollar amount.
+3. **Maricopa programs first.** A record is a Maricopa program when its `colleges` list isn't empty. The default sort puts those first. Use full college names in text ("Rio Salado College", not "RSC"). Tuition programs use `costType: "tuition"` and link to the district tuition and fees page (`data/site.json`) instead of showing a dollar amount.
 4. **Brand content rules:** no superlatives or comparisons ("the best program"), no emoji, and the EEO statement on the standalone page.
 5. **Separate data commits from code commits**, and separate PRs where practical, so content reviewers don't need to read code.
 6. **Document every function with JSDoc.** Keep the code readable over clever. The maintainers may not be developers.
@@ -95,7 +95,6 @@ When asked to check data PRs or stale records (`docs/TAD.md`, Data review workfl
 | Site | repo root: `index.html`, `assets/`, `data/` (ADR-100) |
 | Schemas and validation script | `schema/`, `scripts/` |
 | Submission intake Apps Script (no IDs or secrets) | `intake/` |
-| College logos | `assets/logos/` (official Identifier files only) |
 | Requirements, design, tasks, runbook | `docs/` |
 | Decisions | `docs/ADRs/`; project ADRs are numbered from ADR-100 |
 | Area details | `docs/areas/arc/AREA.md` |
