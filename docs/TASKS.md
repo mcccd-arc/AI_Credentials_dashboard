@@ -7,7 +7,7 @@
 - [x] **T0.1** Copy the applicable Work Project Template files
 - [x] **T0.2** Write README, AGENTS, CLAUDE, SPEC, TAD, TASKS, RUNBOOK skeleton, ADRs 100–104, prototype review
 - [ ] **T0.3** Gordon reviews SPEC and TAD (ADR-102 accepted; ADR-104 deferred, 2026-12-11)
-- [ ] **T0.4** Push the branch and secure the repo (TAD, Repository security), then merge by PR
+- [x] **T0.4** Push the branch and secure the repo (TAD, Repository security), 2026-12-11. Merge by PR.
 
 ## Phase 1: Split the file, no visible change
 

@@ -162,18 +162,22 @@ Three tiers, cheapest first. AI handles the routine checks, and people make the 
 - Data level: Public (ADR-004).
 - No login.
 
-## Repository security (when syncing to GitHub)
+## Repository security
 
-Apply when this branch is first pushed (ADR-007):
+Applied 2026-12-11 (ADR-007). Change these settings only on purpose, and update this table when you do.
 
-- Ruleset on `main`: require a pull request, at least one approving review, and the `validate` status check. Block force pushes and deletion.
-- `CODEOWNERS`: Gordon at first, then an ARC maintainers team, for everything. Code paths (`.github/`, `schema/`, `scripts/`, `assets/`, `intake/`) stay with the people who maintain code.
-- Turn on Dependabot alerts, secret scanning, and push protection.
-- Actions: read-only `GITHUB_TOKEN` by default. Allow GitHub-authored actions plus a short named list (for example the link checker), each pinned to a commit SHA.
-- Require approval before workflows run for first-time outside contributors.
-- At least two org owners on `mcccd-arc`.
-- Turn on Issues (currently off) so intake submissions and problem reports have a home. Leave Wiki and Projects off unless needed.
-- Intake token: a fine-grained PAT for this repo only, with Issues: write, and an expiry date. Its owner and rotation steps go in the runbook.
+| Setting | Current value | Change when |
+|---|---|---|
+| Ruleset "Protect main" | Pull request required; review threads resolved; force pushes and deletion blocked; **0 approvals** (one maintainer can't approve their own PR) | Phase 3: add the `validate` check as required. T10.4: require 1 approval plus code owner review once the maintainers team exists |
+| `CODEOWNERS` | Gordon for everything | T10.4: an ARC maintainers team for `data/`; code paths (`.github/`, `schema/`, `scripts/`, `assets/`, `intake/`) stay with people who maintain code |
+| Dependabot alerts, secret scanning, push protection | On | |
+| Actions `GITHUB_TOKEN` | Read-only; can't approve PRs | |
+| Allowed actions | GitHub-owned only | When a workflow needs another action (such as a link checker), add it by name, pinned to a commit SHA |
+| Workflow runs from forks | Approval required for all outside contributors | |
+| Org owners | Two (`ExploreLearnMake`, `jim-ierley-mcccd`) | |
+| Issues / Wiki / Projects | On / off / off | |
+| Delete branch after merge | On | |
+| Intake token | Not created yet | T7.4: a fine-grained PAT for this repo only, with Issues: write and an expiry date; owner and rotation in the runbook |
 
 ## Out of scope
 
