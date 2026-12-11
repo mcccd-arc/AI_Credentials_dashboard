@@ -2,7 +2,7 @@
 
 A searchable, filterable list of certifications, microcredentials, digital badges, and training for AI and other emerging-tech jobs, with **Maricopa Community Colleges programs shown first**. It's a project of the **AI Resource Center (ARC)**, built to run on GitHub Pages and be embedded on ai.maricopa.edu. Anyone can suggest or update a credential.
 
-> **Status: rebuild in progress.** The live file is still the original prototype: one large `index.html` with 20 sample records and some simulated features. The plan is in [`docs/SPEC.md`](docs/SPEC.md), [`docs/TAD.md`](docs/TAD.md), and [`docs/TASKS.md`](docs/TASKS.md).
+> **Status: rebuild in progress.** The live site is the original prototype, now split into separate files (Phase 1), with 20 sample records and some simulated features that Phase 2 removes. The plan is in [`docs/SPEC.md`](docs/SPEC.md), [`docs/TAD.md`](docs/TAD.md), and [`docs/TASKS.md`](docs/TASKS.md).
 
 ## What it does
 
@@ -54,7 +54,7 @@ Every change is reviewed before it goes live. Automated checks and AI-assisted c
 
 ## Hosting and embedding
 
-- **GitHub Pages** (not on yet) will serve `main` from the repository root.
+- **GitHub Pages** serves `main` from the repository root at https://mcccd-arc.github.io/AI_Credentials_dashboard/. Each merge to `main` goes live in a minute or two.
 - **ai.maricopa.edu** will embed the page by iframe in `?embed=1` mode, with a link to the full page underneath. Whether a Pages iframe works on the Drupal site is being tested.
 
 ## Repository visibility

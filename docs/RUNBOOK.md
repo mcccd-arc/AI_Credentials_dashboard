@@ -9,7 +9,7 @@
 | **What it does** | Public, searchable list of AI and emerging-tech credentials, with Maricopa programs first |
 | **Who uses it** | Visitors (public); contributors and reviewers through GitHub |
 | **Profile** | `embed`, with ADR-100 departures (static site with JSON data) |
-| **Live URL** | [Pages URL, once turned on] |
+| **Live URL** | https://mcccd-arc.github.io/AI_Credentials_dashboard/ (since 2026-12-11) |
 | **Embedded on** | [ai.maricopa.edu page URL] |
 | **Area** | `arc` (`docs/areas/arc/AREA.md`) |
 | **Repository** | `mcccd-arc/AI_Credentials_dashboard` |
